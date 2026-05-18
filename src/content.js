@@ -3,5 +3,5 @@ chrome.runtime.sendMessage({ type: "GET_STATUS" }, (response) => {
     return;
   }
 
-  document.documentElement.dataset.myChromeExtension = "enabled";
+  document.documentElement.dataset.fastReader = "enabled";
 });

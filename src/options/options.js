@@ -17,7 +17,7 @@ function saveSettings() {
 chrome.storage.sync.get(
   {
     extensionEnabled: true,
-    displayName: "My Extension"
+    displayName: "My Fast Reader"
   },
   ({ extensionEnabled, displayName }) => {
     enabledInput.checked = extensionEnabled;

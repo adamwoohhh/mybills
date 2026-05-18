@@ -4,7 +4,7 @@ const openOptionsButton = document.querySelector("#open-options");
 
 function renderStatus(enabled) {
   enabledInput.checked = enabled;
-  statusText.textContent = enabled ? "Extension is enabled." : "Extension is disabled.";
+  statusText.textContent = enabled ? "My Fast Reader is enabled." : "My Fast Reader is disabled.";
 }
 
 chrome.storage.sync.get({ extensionEnabled: true }, ({ extensionEnabled }) => {

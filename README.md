@@ -1,7 +1,7 @@
-# My Chrome Extension
+# My Fast Reader
 
-A minimal Chrome extension starter using Manifest V3. It includes a service
-worker, content script, popup, options page, and synced settings.
+快速阅读助手，基于 Chrome Manifest V3 构建。项目包含 service worker、
+content script、popup、options page 和同步设置。
 
 ## Project Structure
 
@@ -32,5 +32,5 @@ worker, content script, popup, options page, and synced settings.
 
 ## Development
 
-This starter has no build step. Edit the files directly, then click the reload
+This extension has no build step. Edit the files directly, then click the reload
 button for the extension in `chrome://extensions`.
