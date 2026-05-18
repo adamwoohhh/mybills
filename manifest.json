@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "My Chrome Extension",
+  "description": "A minimal Chrome extension starter using Manifest V3.",
+  "version": "0.1.0",
+  "action": {
+    "default_title": "My Extension",
+    "default_popup": "src/popup/popup.html"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "src/options/options.html",
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"]
+}

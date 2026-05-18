@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Extension Options</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="page">
+      <section class="panel">
+        <h1>Options</h1>
+        <label class="field">
+          <span>Extension name</span>
+          <input id="display-name" type="text" maxlength="60" placeholder="My Extension">
+        </label>
+        <label class="field checkbox">
+          <input id="enabled" type="checkbox">
+          <span>Enable extension</span>
+        </label>
+        <p id="save-state" role="status">Settings are loaded.</p>
+      </section>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>
