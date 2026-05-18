@@ -1,8 +1,18 @@
-const enabledInput = document.querySelector("#enabled");
-const statusText = document.querySelector("#status");
-const openOptionsButton = document.querySelector("#open-options");
+function queryRequiredElement<T extends Element>(selector: string): T {
+  const element = document.querySelector<T>(selector);
 
-function renderStatus(enabled) {
+  if (!element) {
+    throw new Error(`Missing required element: ${selector}`);
+  }
+
+  return element;
+}
+
+const enabledInput = queryRequiredElement<HTMLInputElement>("#enabled");
+const statusText = queryRequiredElement<HTMLElement>("#status");
+const openOptionsButton = queryRequiredElement<HTMLButtonElement>("#open-options");
+
+function renderStatus(enabled: boolean): void {
   enabledInput.checked = enabled;
   statusText.textContent = enabled ? "My Fast Reader is enabled." : "My Fast Reader is disabled.";
 }

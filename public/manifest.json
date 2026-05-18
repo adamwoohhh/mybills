@@ -7,17 +7,21 @@
     "default_title": "My Fast Reader",
     "default_popup": "src/popup/popup.html"
   },
+  "side_panel": {
+    "default_path": "src/sidepanel/sidepanel.html"
+  },
   "background": {
-    "service_worker": "src/background.js"
+    "service_worker": "assets/background.js",
+    "type": "module"
   },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["src/content.js"],
+      "js": ["assets/content.js"],
       "run_at": "document_idle"
     }
   ],
   "options_page": "src/options/options.html",
-  "permissions": ["storage"],
+  "permissions": ["contextMenus", "sidePanel", "storage"],
   "host_permissions": ["<all_urls>"]
 }

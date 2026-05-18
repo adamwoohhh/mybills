@@ -1,8 +1,18 @@
-const enabledInput = document.querySelector("#enabled");
-const displayNameInput = document.querySelector("#display-name");
-const saveState = document.querySelector("#save-state");
+function queryRequiredElement<T extends Element>(selector: string): T {
+  const element = document.querySelector<T>(selector);
 
-function saveSettings() {
+  if (!element) {
+    throw new Error(`Missing required element: ${selector}`);
+  }
+
+  return element;
+}
+
+const enabledInput = queryRequiredElement<HTMLInputElement>("#enabled");
+const displayNameInput = queryRequiredElement<HTMLInputElement>("#display-name");
+const saveState = queryRequiredElement<HTMLElement>("#save-state");
+
+function saveSettings(): void {
   chrome.storage.sync.set(
     {
       extensionEnabled: enabledInput.checked,
