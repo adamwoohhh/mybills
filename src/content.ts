@@ -33,20 +33,6 @@ const LARK_DOC_BLOCK_SELECTOR = [
   "main table"
 ].join(",");
 
-const FEISHU_DOC_HOSTNAMES = ["feishu.cn", "larkoffice.com"] as const;
-
-function isAllowedHost(hostname: string): boolean {
-  return FEISHU_DOC_HOSTNAMES.some((allowedHostname) => {
-    return hostname === allowedHostname || hostname.endsWith(`.${allowedHostname}`);
-  });
-}
-
-function isLarkDocPage(): boolean {
-  const { hostname, pathname } = window.location;
-
-  return isAllowedHost(hostname) && pathname.startsWith("/docx");
-}
-
 function wait(milliseconds: number): Promise<void> {
   return new Promise((resolve) => {
     window.setTimeout(resolve, milliseconds);
@@ -297,12 +283,6 @@ type CollectLarkDocMarkdownResponse =
 
 async function collectLarkDocMarkdown(): Promise<CollectLarkDocMarkdownResponse> {
   console.log("Collecting Lark Doc markdown...");
-  if (!isLarkDocPage()) {
-    return {
-      ok: false,
-      reason: "NOT_LARK_DOC_PAGE"
-    };
-  }
 
   const snapshots: string[] = [];
   const addSnapshot = () => {

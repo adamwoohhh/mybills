@@ -1,23 +1,11 @@
+import { createFastReaderContextMenus, LARK_DOC_FAST_READ_MENU_ID } from "./shared/contextMenus";
 import { isFeishuDocxUrl } from "./shared/larkUrl";
 
-const CONTEXT_MENU_ROOT_ID = "myFastReader";
-const LARK_DOC_FAST_READ_MENU_ID = "larkDocFastRead";
+const SIDE_PANEL_PATH = "src/sidepanel/sidepanel.html";
 
 function createContextMenus() {
-  console.log("Creating context menus...");
-  chrome.contextMenus.removeAll(() => {
-    chrome.contextMenus.create({
-      id: CONTEXT_MENU_ROOT_ID,
-      title: "My Fast Reader",
-      contexts: ["page"]
-    });
-
-    chrome.contextMenus.create({
-      id: LARK_DOC_FAST_READ_MENU_ID,
-      parentId: CONTEXT_MENU_ROOT_ID,
-      title: "Lark Doc Fast Read",
-      contexts: ["page"]
-    });
+  createFastReaderContextMenus(chrome.contextMenus).catch((error: unknown) => {
+    console.error("Failed to create context menus:", error);
   });
 }
 
@@ -38,6 +26,26 @@ function ignoreRejectedPromise(result: Promise<unknown> | undefined) {
   }
 }
 
+function prepareSidePanelForTab(tabId: number, url: string | undefined): Promise<void> {
+  return chrome.sidePanel.setOptions({
+    tabId,
+    path: SIDE_PANEL_PATH,
+    enabled: isFeishuDocxUrl(url)
+  });
+}
+
+function prepareSidePanelsForExistingTabs(): void {
+  chrome.tabs.query({}, (tabs) => {
+    tabs.forEach((tab) => {
+      if (!tab.id) {
+        return;
+      }
+
+      ignoreRejectedPromise(prepareSidePanelForTab(tab.id, tab.url));
+    });
+  });
+}
+
 chrome.runtime.onInstalled.addListener(({ reason }) => {
   createContextMenus();
 
@@ -50,6 +58,27 @@ chrome.runtime.onInstalled.addListener(({ reason }) => {
 
 chrome.runtime.onStartup.addListener(createContextMenus);
 
+createContextMenus();
+prepareSidePanelsForExistingTabs();
+
+chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
+  if (!changeInfo.url && !tab.url) {
+    return;
+  }
+
+  ignoreRejectedPromise(prepareSidePanelForTab(tabId, changeInfo.url ?? tab.url));
+});
+
+chrome.tabs.onActivated.addListener(({ tabId }) => {
+  chrome.tabs.get(tabId, (tab) => {
+    if (chrome.runtime.lastError) {
+      return;
+    }
+
+    ignoreRejectedPromise(prepareSidePanelForTab(tabId, tab.url));
+  });
+});
+
 // 监听右键菜单点击事件
 chrome.contextMenus.onClicked.addListener((info, tab) => {
   console.log("Context menu clicked:", info, tab);
@@ -59,10 +88,10 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 
   const tabId = tab.id;
 
-  // 打开侧边栏并传递文档数据
-  if (chrome.sidePanel?.open) {
-    ignoreRejectedPromise(chrome.sidePanel.open({ tabId }));
-  }
+  chrome.sidePanel.open({ tabId })
+    .catch((error: Error) => {
+      console.error("Failed to open side panel: ", error);
+    });
 
   ignoreRejectedPromise(storeSidePanelDocument(tabId, "", "loading"));
 

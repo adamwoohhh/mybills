@@ -14,7 +14,9 @@ export function isFeishuDocxUrl(url: string | undefined): boolean {
   try {
     const parsedUrl = new URL(url);
 
-    return isAllowedHost(parsedUrl.hostname) && parsedUrl.pathname.startsWith("/docx");
+    // 暂时注释 pathname 的判断
+    // return isAllowedHost(parsedUrl.hostname) && parsedUrl.pathname.startsWith("/docx");
+    return isAllowedHost(parsedUrl.hostname)
   } catch (_error) {
     return false;
   }
